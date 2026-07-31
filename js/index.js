@@ -29,3 +29,15 @@ function operate(operator, num1, num2) {
     return divide(num1, num2);
   }
 }
+
+const btn = document.querySelectorAll(".digit");
+const display = document.querySelector(".display");
+for (let i = 0; i < btn.length; i++) {
+  btn[i].addEventListener("click", () => {
+    if (display.textContent === "0") {
+      display.textContent = btn[i].textContent;
+    } else {
+      display.textContent += btn[i].textContent;
+    }
+  });
+}
