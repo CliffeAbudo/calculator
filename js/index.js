@@ -60,3 +60,12 @@ equals.addEventListener("click", () => {
   secondNumber = parseFloat(display.textContent);
   display.textContent = operate(operator, firstNumber, secondNumber);
 });
+
+const clear = document.querySelector("#clear");
+clear.addEventListener("click", () => {
+  display.textContent = "0";
+  firstNumber = 0;
+  secondNumber = 0;
+  operator = "";
+  enteringSecondNumber = false;
+});
