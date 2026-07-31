@@ -1,6 +1,7 @@
 let firstNumber = 0;
 let secondNumber = 0;
 let operator = "";
+let enteringSecondNumber = 0;
 
 function add(num1, num2) {
   return num1 + num2;
@@ -29,15 +30,33 @@ function operate(operator, num1, num2) {
     return divide(num1, num2);
   }
 }
-
+//displaying them buttons
 const btn = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
 for (let i = 0; i < btn.length; i++) {
   btn[i].addEventListener("click", () => {
-    if (display.textContent === "0") {
+    if (enteringSecondNumber) {
+      display.textContent = btn[i].textContent;
+      enteringSecondNumber = false;
+    } else if (display.textContent === "0") {
       display.textContent = btn[i].textContent;
     } else {
       display.textContent += btn[i].textContent;
     }
   });
 }
+
+const operators = document.querySelectorAll(".operator");
+for (let i = 0; i < operators.length; i++) {
+  operators[i].addEventListener("click", () => {
+    firstNumber = parseFloat(display.textContent);
+    operator = operators[i].textContent;
+    enteringSecondNumber = true;
+  });
+}
+
+const equals = document.querySelector("#equals");
+equals.addEventListener("click", () => {
+  secondNumber = parseFloat(display.textContent);
+  display.textContent = operate(operator, firstNumber, secondNumber);
+});
