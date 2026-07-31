@@ -1,7 +1,7 @@
 let firstNumber = 0;
 let secondNumber = 0;
 let operator = "";
-let enteringSecondNumber = 0;
+let waitingForSecondNumber = false;
 
 function add(num1, num2) {
   return num1 + num2;
@@ -16,7 +16,11 @@ function multiply(num1, num2) {
 }
 
 function divide(num1, num2) {
-  return num1 / num2;
+  if (num2 === 0) {
+    return "Error cannot divide by zero";
+  } else {
+    return num1 / num2;
+  }
 }
 
 function operate(operator, num1, num2) {
@@ -30,14 +34,15 @@ function operate(operator, num1, num2) {
     return divide(num1, num2);
   }
 }
+
 //displaying them buttons
 const btn = document.querySelectorAll(".digit");
 const display = document.querySelector(".display");
 for (let i = 0; i < btn.length; i++) {
   btn[i].addEventListener("click", () => {
-    if (enteringSecondNumber) {
+    if (waitingForSecondNumber) {
       display.textContent = btn[i].textContent;
-      enteringSecondNumber = false;
+      waitingForSecondNumber = false;
     } else if (display.textContent === "0") {
       display.textContent = btn[i].textContent;
     } else {
@@ -51,7 +56,7 @@ for (let i = 0; i < operators.length; i++) {
   operators[i].addEventListener("click", () => {
     firstNumber = parseFloat(display.textContent);
     operator = operators[i].textContent;
-    enteringSecondNumber = true;
+    waitingForSecondNumber = true;
   });
 }
 
@@ -67,5 +72,5 @@ clear.addEventListener("click", () => {
   firstNumber = 0;
   secondNumber = 0;
   operator = "";
-  enteringSecondNumber = false;
+  waitingForSecondNumber = false;
 });
