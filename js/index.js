@@ -104,3 +104,20 @@ clear.addEventListener("click", () => {
   operator = "";
   waitingForSecondNumber = false;
 });
+
+const decimal = document.querySelector("#decimal");
+decimal.addEventListener("click", () => {
+  if (display.textContent.includes(".")) {
+    return;
+  } else {
+    display.textContent += decimal.textContent;
+  }
+});
+
+const backspace = document.querySelector("#backspace");
+backspace.addEventListener("click", () => {
+  display.textContent = display.textContent.slice(0, -1);
+  if (shorten === "") {
+    display.textContent = "0";
+  }
+});
