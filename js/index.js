@@ -51,19 +51,49 @@ for (let i = 0; i < btn.length; i++) {
   });
 }
 
+/**
+ * Bruh i lowkey dont get this stuff
+ * for a third operator scenario
+ * if (operator === "") {
+    // First operator
+    // Save first number
+    // Save operator
+    // Wait for second number
+} else {
+    // Continuing a chain
+    // Read second number
+    // Calculate
+    // Show result
+    // Make result the new first number
+    // Save the new operator
+    // Wait for the next number
+}
+ */
 const operators = document.querySelectorAll(".operator");
 for (let i = 0; i < operators.length; i++) {
   operators[i].addEventListener("click", () => {
-    firstNumber = parseFloat(display.textContent);
-    operator = operators[i].textContent;
-    waitingForSecondNumber = true;
+    if (operator === "") {
+      firstNumber = parseFloat(display.textContent);
+      operator = operators[i].textContent;
+      waitingForSecondNumber = true;
+    } else {
+      secondNumber = parseFloat(display.textContent);
+      const result = operate(operator, firstNumber, secondNumber);
+      firstNumber = result;
+      display.textContent = result;
+      operator = operators[i].textContent;
+      waitingForSecondNumber = true;
+    }
   });
 }
 
 const equals = document.querySelector("#equals");
 equals.addEventListener("click", () => {
   secondNumber = parseFloat(display.textContent);
-  display.textContent = operate(operator, firstNumber, secondNumber);
+  const result = operate(operator, firstNumber, secondNumber);
+  firstNumber = result;
+  display.textContent = result;
+  operator = "";
 });
 
 const clear = document.querySelector("#clear");
